@@ -6,9 +6,14 @@
  *
  * Follows the same Token → Request → Api class hierarchy as AnonApi.
  *
- * IMPORTANT: The endpoint paths below are educated guesses based on common
- * Vulog v5 patterns. They should be refined using proxy traffic capture
- * from the iOS/Android Evo app (mitmproxy, Charles Proxy, etc.).
+ * Auth infrastructure discovered via proxy capture:
+ *   - Identity Provider: Keycloak at aima-us.vulog.net/auth/realms/BCAA-CAYVR
+ *   - Secure client ID: BCAA-CAYVR_secure
+ *   - Front-office API: evo-fo.vulog.center
+ *   - Token type: Bearer JWT (~5 min lifetime)
+ *
+ * Booking endpoint paths are still being refined via proxy capture.
+ * Update the ENDPOINTS object below as more traffic is captured.
  */
 
 import axios, { AxiosRequestConfig, AxiosInstance } from 'axios';
